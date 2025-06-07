@@ -1,4 +1,5 @@
-#include<std.io>
-void main () {
-    printf("hello");            
+#include<stdio.h>
+int main () {
+    printf("hello");
+    return 0;
 }
