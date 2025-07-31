@@ -90,7 +90,7 @@ void print_winner(void)
     }
     for (int i=0; i<candidate_count;i++){
         if(candidates[i].votes==max){
-            printf("%s", candidates[i].name);
+            printf("\n%s", candidates[i].name);
         }
     }
     return;
