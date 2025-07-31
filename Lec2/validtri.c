@@ -20,3 +20,9 @@ bool validtri(double x, double y , double z){
     }
     else return true;
 }
+
+
+    
+
+
+

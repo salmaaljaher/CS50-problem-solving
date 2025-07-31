@@ -1,0 +1,11 @@
+sort1 uses: bubble sort
+
+How do you know?: time in sorted files was much less than in reversed files , which means it breaks at the glance of the first iteration
+
+sort2 uses: merge sort
+
+How do you know?: the least time in worst case scinario on reversed files
+
+sort3 uses: selection sort
+
+How do you know?: the most time in best case scinario in sorted files
