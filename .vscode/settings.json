@@ -3,6 +3,7 @@
     "files.associations": {
         "cash": "c",
         "type_traits": "c",
-        "utility": "c"
+        "utility": "c",
+        "time.h": "c"
     }
 }

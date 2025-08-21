@@ -66,31 +66,40 @@ int main(int argc, string argv[])
 bool vote(string name)
 {
     // TODO
-    bool found=false;
-    for (int i=0 ;i<candidate_count;i++){
-        if (name == candidates[i].name)
+    bool found = false;
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (strcmp(candidates[i].name, name) == 0)
         {
-            found=true;
+            found = true;
+            candidates[i].votes++;
+            break;
         }
-
-
+        else
+        {
+            continue;
+        }
     }
-    return found;
 
+    return found;
 }
 
 // Print the winner (or winners) of the election
 void print_winner(void)
 {
-    int max =0;
-    for (int i=0;i<candidate_count;i++){
-        if(candidates[i].votes>max){
-            max=candidates[i].votes;
+    int max = 0;
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (candidates[i].votes > max)
+        {
+            max = candidates[i].votes;
         }
     }
-    for (int i=0; i<candidate_count;i++){
-        if(candidates[i].votes==max){
-            printf("\n%s", candidates[i].name);
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (candidates[i].votes == max)
+        {
+            printf("%s\n", candidates[i].name);
         }
     }
     return;
