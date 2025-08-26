@@ -1,7 +1,7 @@
 
 while True:
     try:
-        counter = input("Enter the height (1-8): ")
+        counter = int(input("Enter the height (1-8): "))
         if 1 <= counter <= 8:
             break
         else:
