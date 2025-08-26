@@ -1,8 +1,7 @@
-from cs50 import get_int
 
 while True:
     try:
-        counter = get_int("Enter the height (1-8): ")
+        counter = input("Enter the height (1-8): ")
         if 1 <= counter <= 8:
             break
         else:
