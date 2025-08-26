@@ -1,7 +1,8 @@
 from cs50 import get_int
 counter = get_int("enter the hight")
 
-while (true):
+while (
+      (True):
 try:
     counter = get_int("enter the hight")
           if (counter>8 and counter <1)
