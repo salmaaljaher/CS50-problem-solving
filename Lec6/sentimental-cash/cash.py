@@ -21,5 +21,9 @@ while True:
     elif change>=nickels:
         change = change -nickels
         count = count +1
-    elif change >
+    elif change >=pennies:
+        change=change-pennies
+        count+=1
+    else:
+        print("the change is ",count)
 
