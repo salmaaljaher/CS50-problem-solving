@@ -1,0 +1,25 @@
+#Assume that the only coins available are quarters (25¢), dimes (10¢), nickels (5¢), and pennies (1¢).
+
+import get_float from cs50
+
+quarters = 0.25
+dimes = 0.10
+nickels = 0.05
+pennies =  0.01
+
+change = get_float("enter the change amount ")
+
+
+while True:
+    count = 0
+    if change >= quarters :
+        change = change - quarters
+        count=count+1
+    elif change >= dimes:
+        change = change-dimes
+        count=count+1
+    elif change>=nickels:
+        change = change -nickels
+        count = count +1
+    elif change >
+
