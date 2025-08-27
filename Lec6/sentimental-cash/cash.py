@@ -13,16 +13,16 @@ count = 0
 while True:
 
     if change >= quarters:
-        change = round(change - quarters)
+        change = change - quarters
         count = count+1
     elif change >= dimes:
-        change = round(change-dimes)
+        change = change-dimes
         count = count+1
     elif change >= nickels:
-        change = round(change - nickels)
+        change = change - nickels
         count = count + 1
     elif change >= pennies:
-        change = round(change-pennies)
+        change = change-pennies
         count += 1
     else:
         print("the change is ", count)
