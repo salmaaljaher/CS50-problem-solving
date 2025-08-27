@@ -1,6 +1,6 @@
 #Assume that the only coins available are quarters (25¢), dimes (10¢), nickels (5¢), and pennies (1¢).
 
-import get_float from cs50
+from cs50 import get_float
 
 quarters = 0.25
 dimes = 0.10
@@ -26,4 +26,5 @@ while True:
         count+=1
     else:
         print("the change is ",count)
+        break
 
