@@ -9,9 +9,9 @@ pennies =  0.01
 
 change = get_float("enter the change amount ")
 
-
+count = 0
 while True:
-    count = 0
+
     if change >= quarters :
         change = change - quarters
         count=count+1
