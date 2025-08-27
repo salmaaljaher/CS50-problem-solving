@@ -2,15 +2,26 @@
 
 from cs50 import get_float
 
-quarters = 0.25
-dimes = 0.10
-nickels = 0.05
-pennies = 0.01
+quarters = 25
+dimes = 10
+nickels = 5
+pennies = 1
 
-change = get_float("enter the change amount ")
+while True:
+
+    change = get_float("enter the change amount ")
+    if change < 0:
+        print("please enter a valid positive intger")
+        break
+    else:
+        change = round(change*100)
+        
+
+
 
 count = 0
-while True:
+
+while change>0:
 
     if change >= quarters:
         change = change - quarters
@@ -24,6 +35,6 @@ while True:
     elif change >= pennies:
         change = change-pennies
         count += 1
-    else:
+    elif change == 0:
         print("the change is ", count)
         break
