@@ -15,13 +15,13 @@ while True:
         break
     else:
         change = round(change*100)
-        
+
 
 
 
 count = 0
-
-while change>0:
+function chane (int)
+while True:
 
     if change >= quarters:
         change = change - quarters
