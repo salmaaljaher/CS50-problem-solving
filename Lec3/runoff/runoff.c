@@ -132,7 +132,7 @@ bool vote(int voter, int rank, string name)
         if (strcmp(name, candidates[i].name) == 0)
         {
             preferences[voter][rank] = i;
-            //candidates[i].votes++;
+            // candidates[i].votes++;
             return true;
         }
     }
@@ -145,18 +145,33 @@ bool vote(int voter, int rank, string name)
 void tabulate(void)
 {
 
-    for (int i=0;i<voter_count;i++){
-        for (int j=0;j<candidate_count;j++){
-            if((j==preferences[i][j])&&(candidates[j].eliminated=false)){
-                candidates[i].votes++;
-            }
-            else if((candidates[i].eliminated=true)) {
-                int votes = candidates[i].votes;
-                candidates[i].votes=0;
+    // for (int i=0;i<voter_count;i++){
+    //     for (int j=0;j<candidate_count;j++){
+    //         if((j==preferences[i][j])&&(candidates[j].eliminated=false)){
+    //             candidates[i].votes++;
+    //         }
+    //         else if((candidates[i].eliminated=true)) {
+    //             int votes = candidates[i].votes;
+    //             candidates[i].votes=0;
 
-                candidates[preferences[i][j+1]].votes+=votes;
-            }
+    //             candidates[preferences[i][j+1]].votes+=votes;
+    //         }
+    //     }
+    // }
+
+
+    for (int i =0 ; i < voter_count; i++){
+        for (int j =0 ; j< candidate_count;j++){
+           if(candidates[preferences[i][j]].eliminated==false){
+            candidates[preferences[i][j]].votes++;
+           }
+           else{
+            //int vote=prefrences[i][j];
+            candidates[preferences[i][j]].votes--;
+            candidates[preferences[i][j+1]].votes++;
+           }
         }
+
     }
 }
 
