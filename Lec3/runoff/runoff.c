@@ -144,31 +144,11 @@ bool vote(int voter, int rank, string name)
 // Tabulate votes for non-eliminated candidates
 void tabulate(void)
 {
-
-    // for (int i=0;i<voter_count;i++){
-    //     for (int j=0;j<candidate_count;j++){
-    //         if((j==preferences[i][j])&&(candidates[j].eliminated=false)){
-    //             candidates[i].votes++;
-    //         }
-    //         else if((candidates[i].eliminated=true)) {
-    //             int votes = candidates[i].votes;
-    //             candidates[i].votes=0;
-
-    //             candidates[preferences[i][j+1]].votes+=votes;
-    //         }
-    //     }
-    // }
-
-
     for (int i =0 ; i < voter_count; i++){
         for (int j =0 ; j< candidate_count;j++){
            if(candidates[preferences[i][j]].eliminated==false){
             candidates[preferences[i][j]].votes++;
-           }
-           else{
-            //int vote=prefrences[i][j];
-            candidates[preferences[i][j]].votes--;
-            candidates[preferences[i][j+1]].votes++;
+            break;
            }
         }
 
@@ -196,30 +176,28 @@ return false;
 // Return the minimum number of votes any remaining candidate has
 int find_min(void)
 {
-int min = candidates[1].votes;
-    for (int i=0;i<candidate_count;i++){
+    int min = voter_count;
+    for (int i=0; i<candidate_count;i++){
+        if(candidates[i].votes<=min&&candidates[i].eliminated==false){
+            min=candidates[i].votes;
+        }
 
-        if((candidates[i].eliminated=false)&&candidates[i].votes<=min)
-        min=candidates[i].votes;
     }
-    return min;
-
+    return min ;
 }
 
 // Return true if the election is tied between all candidates, false otherwise
 bool is_tie(int min)
 {
-    int ties=0;
-    int count= 0;
-   for (int i=0;i<candidate_count;i++){
-if(candidates[i].votes==min&&(candidates[i].eliminated=false))
-   ties++;
-   else if((candidates[i].eliminated=false)) count++;
+    for (int i=0;i<candidate_count;i++){
+        if (candidates[i].votes==min&&candidates[i].eliminated==false){
+            return true;
+            continue;
+        }
+        else return false;
+    }
 
-   }
-
-   if(ties==count) return true;
- return false;
+    return is_tie(min);
 
 }
 
